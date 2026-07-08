@@ -350,11 +350,6 @@ h3,
   text-shadow: none;
 }
 
-.command-hint {
-  color: #2b8c2b;
-  font-size: 0.86rem;
-}
-
 .tag-list {
   display: flex;
   flex-wrap: wrap;

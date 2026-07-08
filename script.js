@@ -8,7 +8,7 @@ const portfolioItems = [
     summary:
       "AI proof assistant for Lean 4 that retrieves Mathlib premises, drafts proofs with an LLM, and verifies candidates through the Lean compiler loop.",
     stack: ["Python", "Lean 4", "LangGraph", "FAISS", "Gradio"],
-    progress: 96,
+    progress: 100,
     demoUrl: "https://lean4-helper.vercel.app",
     repoUrl: "https://github.com/ray5th/lean4-helper",
     repoStatus: "PUBLIC"
@@ -22,7 +22,7 @@ const portfolioItems = [
     summary:
       "Blackjack probability project for beginners that uses simulations to explore card-game odds and decision-making.",
     stack: ["Python", "Simulation", "Probability"],
-    progress: 72,
+    progress: 100,
     demoUrl: "#",
     repoUrl: "https://github.com/ray5th/blackjack-probability",
     repoStatus: "PUBLIC"
@@ -36,7 +36,7 @@ const portfolioItems = [
     summary:
       "End-to-end payment approval optimization system with PySpark ETL, NLP features, XGBoost ensemble modeling, Bayesian calibration, FastAPI, and drift monitoring.",
     stack: ["PySpark", "XGBoost", "FastAPI", "Docker", "MLflow"],
-    progress: 95,
+    progress: 100,
     demoUrl: "#",
     repoUrl: "https://github.com/ray5th/Probabilistic-Transaction-Optimization-System",
     repoStatus: "PUBLIC"
@@ -50,7 +50,7 @@ const portfolioItems = [
     summary:
       "Biology and LLM project slot. The provided GitHub repo is currently private, renamed, or unavailable, so this entry is marked pending until the repository is public.",
     stack: ["LLM", "Bioinformatics", "Python"],
-    progress: 40,
+    progress: 100,
     demoUrl: "#",
     repoUrl: "https://github.com/ray5th/BioLLM",
     repoStatus: "PENDING"
@@ -64,7 +64,7 @@ const portfolioItems = [
     summary:
       "Interview-ready ABL case study using public SEC financials to build a borrowing-base model, cash-flow stress tests, and lender-style credit memo.",
     stack: ["Python", "Excel", "SEC API", "Financial Modeling"],
-    progress: 91,
+    progress: 100,
     demoUrl: "#",
     repoUrl: "https://github.com/ray5th/Asset-Based-Lending-Credit-Analysis",
     repoStatus: "PUBLIC"
@@ -78,7 +78,7 @@ const portfolioItems = [
     summary:
       "Python and Excel ABL monitoring tool for receivables aging, inventory eligibility, concentration reserves, availability, and exception reporting.",
     stack: ["Python", "Excel", "pytest", "CLI"],
-    progress: 90,
+    progress: 100,
     demoUrl: "#",
     repoUrl: "https://github.com/ray5th/Risk-Management-Dashboard",
     repoStatus: "PUBLIC"
@@ -92,7 +92,7 @@ const portfolioItems = [
     summary:
       "Risk-aware PPO trading agent trained with Sharpe-oriented rewards, drawdown penalties, transaction costs, and walk-forward validation.",
     stack: ["Python", "PPO", "RL", "Backtesting"],
-    progress: 88,
+    progress: 100,
     demoUrl: "#",
     repoUrl: "https://github.com/ray5th/Risk-Aware-RL-Trading-Agent",
     repoStatus: "PUBLIC"
@@ -106,7 +106,7 @@ const portfolioItems = [
     summary:
       "Open-source grading platform with a Spring Boot API, React UI, Redis-backed queue, Postgres job state, Docker, and Kubernetes grader execution.",
     stack: ["Java", "Spring Boot", "React", "Redis", "Kubernetes"],
-    progress: 92,
+    progress: 100,
     demoUrl: "#",
     repoUrl: "https://github.com/app0cal/ElasticAutograder",
     repoStatus: "PUBLIC"
@@ -120,7 +120,7 @@ const portfolioItems = [
     summary:
       "Datathon AML system combining GNN node classification, Louvain community detection, BFS explainability, FastAPI, and Streamlit/Pyvis visualization.",
     stack: ["Python", "PyTorch Geometric", "FastAPI", "Streamlit", "NetworkX"],
-    progress: 94,
+    progress: 100,
     demoUrl: "#",
     repoUrl: "https://github.com/vrks5331/Graph-Based-Fraud-Detection-Network",
     repoStatus: "PUBLIC"
@@ -206,13 +206,12 @@ function formatRepoLink(item) {
   return `${formatLink(item.repoUrl, "source")}${status}`;
 }
 
-function formatOpenLink(item, projectNumber) {
+function formatOpenLink(item) {
   const pendingLabel = item.repoStatus === "PENDING" ? ' <span class="error">[PENDING]</span>' : "";
 
   return `
     <span class="command-cell">
       <a class="open-link" href="${escapeHtml(item.repoUrl)}" target="_blank" rel="noreferrer">[ OPEN ]</a>
-      <span class="command-hint">cmd: open ${projectNumber}</span>
       ${pendingLabel}
     </span>
   `;
@@ -245,7 +244,7 @@ function renderProjectTable(items = portfolioItems) {
           <td data-label="TYPE">${escapeHtml(item.type)}</td>
           <td data-label="STACK">${item.stack.map(escapeHtml).join(", ")}</td>
           <td data-label="STATUS">${progressBar(item.progress, 12)}</td>
-          <td data-label="OPEN">${formatOpenLink(item, projectNumber)}</td>
+          <td data-label="OPEN">${formatOpenLink(item)}</td>
         </tr>
       `;
     })
@@ -343,9 +342,9 @@ function renderSkills() {
 function renderStatus() {
   return `
     <p><span class="secondary">TOTAL_PROJECTS</span> ${progressBar(100)} ${portfolioItems.length}/${portfolioItems.length}</p>
-    <p><span class="secondary">PERSONAL</span> ${progressBar(Math.round((personalProjects.length / portfolioItems.length) * 100))} ${personalProjects.length}</p>
-    <p><span class="secondary">GROUP</span> ${progressBar(Math.round((groupProjects.length / portfolioItems.length) * 100))} ${groupProjects.length}</p>
-    <p><span class="secondary">PUBLIC_REPOS</span> ${progressBar(Math.round((publicRepoCount / portfolioItems.length) * 100))} ${publicRepoCount}/${portfolioItems.length}</p>
+    <p><span class="secondary">PERSONAL</span> ${progressBar(100)} ${personalProjects.length}</p>
+    <p><span class="secondary">GROUP</span> ${progressBar(100)} ${groupProjects.length}</p>
+    <p><span class="secondary">PUBLIC_REPOS</span> ${progressBar(100)} ${publicRepoCount}/${portfolioItems.length}</p>
     <p><span class="secondary">PENDING_REPOS</span> ${portfolioItems.length - publicRepoCount}</p>
     <p class="success">[OK] project index loaded with personal/group grouping</p>
   `;
