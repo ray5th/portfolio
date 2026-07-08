@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A terminal CLI application portfolio for Rayyan Noushad with projects, demos, skills, and contact information."
+    />
+    <title>Rayyan Noushad | Terminal CLI Portfolio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#terminalInput">SKIP TO PROMPT</a>
+    <div class="crt-overlay" aria-hidden="true"></div>
+
+    <main class="terminal-shell" aria-label="Terminal CLI portfolio">
+      <section class="hero-pane" aria-labelledby="portfolio-title">
+        <header class="pane-title">
+          <span>[OK]</span>
+          <span>BOOT SEQUENCE</span>
+          <span>00:READY</span>
+        </header>
+
+        <div class="hero-content">
+          <pre class="ascii-logo" aria-hidden="true">
++------------------------------------------------+
+| RAYYAN NOUSHAD // APPLICATION PORTFOLIO        |
+| MODE: REVIEW_READY   SHELL: /bin/zsh           |
++------------------------------------------------+
+          </pre>
+
+          <p class="command-line">$ ./portfolio --target applications --load-projects --grouped</p>
+          <h1 class="typing-demo" id="portfolio-title">RAYYAN NOUSHAD</h1>
+
+          <div class="readout-grid" aria-label="Portfolio readout">
+            <div class="readout">
+              <span class="label">PROJECTS</span>
+              <strong>09</strong>
+            </div>
+            <div class="readout">
+              <span class="label">PERSONAL</span>
+              <strong>07</strong>
+            </div>
+            <div class="readout">
+              <span class="label">GROUP</span>
+              <strong>02</strong>
+            </div>
+            <div class="readout">
+              <span class="label">REPOS</span>
+              <strong>08/09</strong>
+            </div>
+            <div class="readout">
+              <span class="label">STATUS</span>
+              <strong>[OK]</strong>
+            </div>
+          </div>
+
+          <section class="boot-commands" aria-labelledby="commands-title">
+            <p class="muted" id="commands-title">[CMD] QUICK COMMANDS</p>
+            <div class="command-grid" aria-label="Run common commands">
+              <button type="button" data-command="intro">[ INTRO ]</button>
+              <button type="button" data-command="projects">[ PROJECTS ]</button>
+              <button type="button" data-command="personal">[ PERSONAL ]</button>
+              <button type="button" data-command="group">[ GROUP ]</button>
+              <button type="button" data-command="demos">[ DEMOS ]</button>
+              <button type="button" data-command="status">[ STATUS ]</button>
+              <button type="button" data-command="skills">[ SKILLS ]</button>
+              <button type="button" data-command="contact">[ CONTACT ]</button>
+              <button type="button" data-command="resume">[ RESUME ]</button>
+              <button type="button" data-command="help">[ --HELP ]</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="terminal-window" aria-labelledby="terminal-title">
+        <header class="terminal-titlebar">
+          <span id="terminal-title">+-- SESSION: portfolio.zsh --+</span>
+          <span>[LIVE]</span>
+        </header>
+
+        <div class="terminal-body">
+          <div class="terminal-output" id="terminalOutput" aria-live="polite"></div>
+
+          <form class="terminal-form" id="terminalForm" autocomplete="off">
+            <label class="sr-only" for="terminalInput">Type a portfolio command</label>
+            <span class="prompt" aria-hidden="true">rayyan@applications:~$</span>
+            <input
+              id="terminalInput"
+              name="terminalInput"
+              type="text"
+              spellcheck="false"
+              placeholder="type --help, projects, demos, open 1..."
+              autofocus
+            />
+            <span class="cursor-block" aria-hidden="true"></span>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
