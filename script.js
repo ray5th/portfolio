@@ -9,7 +9,7 @@ const portfolioItems = [
       "AI proof assistant for Lean 4 that retrieves Mathlib premises, drafts proofs with an LLM, and verifies candidates through the Lean compiler loop.",
     stack: ["Python", "Lean 4", "LangGraph", "FAISS", "Gradio"],
     progress: 100,
-    demoUrl: "https://lean4-helper.vercel.app",
+    demoUrl: "https://huggingface.co/spaces/Ray5th/Lean4-helper",
     repoUrl: "https://github.com/ray5th/lean4-helper",
     repoStatus: "PUBLIC"
   },
@@ -158,6 +158,7 @@ const quickCommands = document.querySelectorAll("[data-command]");
 const promptText = "rayyan@applications:~$";
 const personalProjects = portfolioItems.filter((item) => item.owner === "Personal");
 const groupProjects = portfolioItems.filter((item) => item.owner === "Group");
+const demoProjects = portfolioItems.filter((item) => item.title === "Lean 4 Proof Assistant");
 const publicRepoCount = portfolioItems.filter((item) => item.repoStatus === "PUBLIC").length;
 const learnedStacks = [...new Set([...skills, ...portfolioItems.flatMap((item) => item.stack)])].sort();
 
@@ -268,7 +269,7 @@ function renderProjectTable(items = portfolioItems) {
   `;
 }
 
-function renderDemoTable(items = portfolioItems) {
+function renderDemoTable(items = demoProjects) {
   const rows = items
     .map((item) => {
       const projectNumber = portfolioItems.indexOf(item) + 1;
@@ -361,7 +362,7 @@ function renderContact() {
 
 function renderResume() {
   return `
-    <p><span class="secondary">RESUME:</span> add a PDF link or local file path in <code>index.html</code></p>
+    <p><span class="secondary">RESUME:</span> <a href="assets/RayyanNoushad_resume.pdf" target="_blank" rel="noreferrer">RayyanNoushad_resume.pdf</a></p>
     <p><span class="secondary">APPLICATION_ANGLE:</span> AI + finance + risk + distributed systems project portfolio</p>
     <p><span class="secondary">CERTIFICATES:</span> add certificates, awards, or supplemental application materials</p>
   `;
@@ -374,7 +375,7 @@ function renderHelp() {
     <p><span class="secondary">projects</span> - list every project</p>
     <p><span class="secondary">personal</span> - list personal ray5th projects</p>
     <p><span class="secondary">group</span> - list group projects</p>
-    <p><span class="secondary">demos</span> - list demo and source links</p>
+    <p><span class="secondary">demos</span> - list live demos; currently Lean4 only</p>
     <p><span class="secondary">open 1</span> - inspect a project by id</p>
     <p><span class="secondary">status</span> - print portfolio readiness bars</p>
     <p><span class="secondary">skills</span> - print technical skills</p>
